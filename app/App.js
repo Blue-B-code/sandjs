@@ -1,36 +1,73 @@
 /** @jsx Sand.createElement */
 
-function Title(props) {
-  return <div className="title">{props.text}</div>;
+function Badge() {
+  return (
+    <span className="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      No build step · JSX natif · Hot reload
+    </span>
+  );
 }
 
-function Form(props) {
+function Hero() {
   return (
-    <div className="card">
-      {props.title}
-      {props.children}
+    <section className="hero">
+      <Badge />
+      <h1>
+        A tiny React, <span className="grad">in your browser</span>
+      </h1>
+      <p>
+        SandJS est un moteur React-like minimaliste. Écris du JSX, recharge à chaud,
+        zéro configuration — directement depuis un fichier HTML.
+      </p>
+    </section>
+  );
+}
 
-      <input placeholder="email" />
-      <input placeholder="password" />
+function Field(props) {
+  return (
+    <div className="field">
+      <label>{props.label}</label>
+      <input type={props.type || "text"} placeholder={props.placeholder} />
+    </div>
+  );
+}
 
-      <button>{props.buttonText}</button>
+function Card() {
+  return (
+    <div className="container">
+      <div className="card">
+        <h2 className="card-title">Bienvenue sur SandJS</h2>
+        <p className="card-sub">Connecte-toi pour explorer la démo interactive.</p>
+
+        <Field label="Email" type="email" placeholder="you@sandjs.dev" />
+        <Field label="Mot de passe" type="password" placeholder="••••••••" />
+
+        <button>Se connecter</button>
+
+        <p className="helper">
+          Pas encore de compte ? <a href="#">Créer un compte</a>
+        </p>
+      </div>
+
+      <div className="features" style={{ marginTop: "20px" }}>
+        <span className="pill"><b>2kb</b> · gzipped</span>
+        <span className="pill"><b>0</b> · dependencies</span>
+        <span className="pill"><b>{"<script>"}</b> · ready</span>
+      </div>
     </div>
   );
 }
 
 function App() {
   return (
-    <div className="container">
-      <Title text="Bienvenue dans SandJS 🚀" />
-
-      <Form title={<Title text="Connexion" />} buttonText="Se connecter">
-        <p>Interface moderne + clean design 🔥</p>
-      </Form>
-    </div>
+    <>
+      <Hero />
+      <Card />
+    </>
   );
 }
 
-const root = document.getElementById("root");
-
-Sand.render(<App />, root);
-SandHotReload.start(App, root);
+Sand.render(<App />, document.getElementById("root"));
