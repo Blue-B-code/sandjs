@@ -11,17 +11,16 @@ function Badge() {
   );
 }
 
-function Hero() {
+function Hero(props) {
   return (
     <section className="hero">
       <Badge />
+
       <h1>
-        A tiny React, <span className="grad">in your browser</span>
+        A tiny React, <span className="grad">{props.title}</span>
       </h1>
-      <p>
-        SandJS est un moteur React-like minimaliste. Écris du JSX, recharge à chaud,
-        zéro configuration — directement depuis un fichier HTML.
-      </p>
+
+      <p>{props.subtitle}</p>
     </section>
   );
 }
@@ -30,22 +29,39 @@ function Field(props) {
   return (
     <div className="field">
       <label>{props.label}</label>
-      <input type={props.type || "text"} placeholder={props.placeholder} />
+      <input
+        type={props.type || "text"}
+        placeholder={props.placeholder}
+      />
     </div>
   );
 }
 
-function Card() {
+function Card(props) {
   return (
     <div className="container">
       <div className="card">
-        <h2 className="card-title">Bienvenue sur SandJS</h2>
-        <p className="card-sub">Connecte-toi pour explorer la démo interactive.</p>
+        <h2 className="card-title">
+          Bienvenue sur {props.config.title}
+        </h2>
 
-        <Field label="Email" type="email" placeholder="you@sandjs.dev" />
-        <Field label="Mot de passe" type="password" placeholder="••••••••" />
+        <p className="card-sub">
+          Connecte-toi pour explorer la démo interactive.
+        </p>
 
-        <button>Se connecter</button>
+        <Field
+          label={props.config.emailLabel}
+          type="email"
+          placeholder="you@sandjs.dev"
+        />
+
+        <Field
+          label={props.config.passwordLabel}
+          type="password"
+          placeholder="••••••••"
+        />
+
+        <button>{props.config.buttonText}</button>
 
         <p className="helper">
           Pas encore de compte ? <a href="#">Créer un compte</a>
@@ -61,13 +77,43 @@ function Card() {
   );
 }
 
-function App() {
+function Counter() {
+  const [count, setCount] = Sand.useState(0);
+  console.log("count", count);
+
   return (
-    <>
-      <Hero />
-      <Card />
-    </>
+    <div className="card">
+      <h2>Counter SandJS</h2>
+
+      <p>{count}</p>
+
+      <button onClick={() => setCount(c => c + 1)}>
+        + Increment
+      </button>
+    </div>
   );
 }
 
-Sand.render(<App />, document.getElementById("root"));
+function App() {
+  const config = {
+    title: "SandJS 🚀",
+    subtitle:
+      "SandJS est un moteur React-like minimaliste. JSX natif, zéro build step.",
+    emailLabel: "Email",
+    passwordLabel: "Mot de passe",
+    buttonText: "Se connecter"
+  };
+
+  return (
+    <div>
+      <Hero title={config.title} subtitle={config.subtitle} />
+      <Card config={config} />
+      <Counter />
+    </div>
+  );
+}
+
+const root = document.getElementById("root");
+
+Sand.render(<App />, root);
+SandHotReload.start(App, root);
