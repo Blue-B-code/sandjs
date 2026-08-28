@@ -70,6 +70,17 @@ function App() {
 Sand.render(<App />, document.getElementById("root"));
 ```
 
+## Testing
+
+Unit tests cover the core engine (`createElement`, initial mount, `useState` and DOM updates on re-render), running with **Vitest** in a jsdom environment:
+
+```bash
+npm install
+npm test
+```
+
+The test suite also exposed that the global hook store is shared across roots — tests reset it between runs via a small test-only helper, so the engine file itself stays untouched.
+
 ## Current Limitations
 
 - Child reconciliation is index-based (no robust keyed diff yet)
@@ -85,7 +96,7 @@ Suggested next improvements:
 2. Improve prop/style cleanup on updates.
 3. Implement update batching with microtasks.
 4. Add hook extensions (`useEffect`, `useMemo`).
-5. Add tests for mount/patch/hook behavior.
+5. Add keyed reconciliation for list stability (tests already cover mount/patch/hook).
 
 ## Contributing
 
