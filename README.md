@@ -45,7 +45,7 @@ Open `index.html` directly in your browser.
 If you use a local server (recommended for smoother development), run for example:
 
 ```bash
-cd /home/paul-sandjong/sandjs
+cd sandjs
 python3 -m http.server 8080
 ```
 
@@ -94,4 +94,4 @@ Keep changes small, focused, and documented so the educational value remains hig
 
 ## License
 
-Add your preferred license (MIT recommended) in a `LICENSE` file.
+MIT — see [LICENSE](LICENSE).
